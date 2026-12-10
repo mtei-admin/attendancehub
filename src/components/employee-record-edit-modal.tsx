@@ -112,8 +112,8 @@ function EmployeeRecordEditForm({
       {filters.status && <input type="hidden" name="filter_status" value={filters.status} />}
 
       <p className="text-sm text-slate-500">
-        Only pending, unverified requests can be edited. Approved and HR-checked records are
-        read-only.
+        Only pending requests can be edited (including No Verifier). Approved and HR-checked
+        records are read-only.
       </p>
 
       <div className="grid gap-4 md:grid-cols-2">

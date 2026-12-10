@@ -428,7 +428,7 @@ export async function updateEmployeeRecordAction(formData: FormData) {
       recordsRedirect({
         filters: parsed,
         error:
-          "This request can no longer be edited. Only pending, unverified requests can be changed.",
+          "This request can no longer be edited. Only pending requests that are unverified or No Verifier can be changed.",
       });
     }
 

@@ -2,6 +2,7 @@ import { and, desc, eq, inArray, isNotNull, isNull, lte, ne, or } from "drizzle-
 
 import { MANAGER_NAME } from "./constants";
 import { getDb } from "./db";
+import { NO_VERIFIER_LABEL } from "./employee-verifiers";
 import {
   COMPLETION_NEEDS_REAPPROVAL,
   COMPLETION_WITHIN,
@@ -812,8 +813,11 @@ export async function updateEmployeePendingRequest(
       and(
         eq(attendanceRequests.refId, refId),
         eq(attendanceRequests.status, "Pending"),
-        isNull(attendanceRequests.verifiedOn),
         eq(attendanceRequests.archived, false),
+        or(
+          isNull(attendanceRequests.verifiedOn),
+          eq(attendanceRequests.verifiedBy, NO_VERIFIER_LABEL),
+        ),
         eq(attendanceRequests.company, input.company),
         eq(attendanceRequests.department, input.department),
         eq(attendanceRequests.employeeName, input.employeeName),

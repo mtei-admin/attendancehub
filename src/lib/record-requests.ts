@@ -1,6 +1,7 @@
 import { and, desc, eq, gte, lte } from "drizzle-orm";
 
 import { getDb } from "./db";
+import { NO_VERIFIER_LABEL } from "./employee-verifiers";
 import { attendanceRequests, recordRequestLogs, type AttendanceRequest } from "./schema";
 
 export type RecordRequestFilters = {
@@ -26,9 +27,11 @@ export type RecordRequestAuditInput = RecordRequestFilters & {
 };
 
 export function canEmployeeEditRecord(request: AttendanceRequest): boolean {
-  return (
-    request.status === "Pending" && !request.verifiedOn && !request.archived
-  );
+  if (request.status !== "Pending" || request.archived) {
+    return false;
+  }
+  // Unverified slips, or No Verifier slips that skip verification but stay Pending for manager.
+  return !request.verifiedOn || request.verifiedBy === NO_VERIFIER_LABEL;
 }
 
 function submittedAtRange(submittedFrom: string, submittedTo: string) {
